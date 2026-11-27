@@ -1,0 +1,33 @@
+// !$*UTF8*$!
+{
+ archiveVersion = 1;
+ classes = {};
+ objectVersion = 46;
+ objects = {
+  A00000000000000000000001 = {isa = PBXProject; attributes = {LastUpgradeCheck = 0900;}; buildConfigurationList = A00000000000000000000010; compatibilityVersion = "Xcode 8.0"; developmentRegion = en; hasScannedForEncodings = 0; mainGroup = A00000000000000000000002; productRefGroup = A00000000000000000000004; projectDirPath = ""; projectRoot = ""; targets = (A00000000000000000000003,);};
+  A00000000000000000000002 = {isa = PBXGroup; children = (A00000000000000000000024,A00000000000000000000011,A00000000000000000000012,); sourceTree = "<group>";};
+  A00000000000000000000024 = {isa = PBXGroup; children = (A00000000000000000000005,A00000000000000000000006,A00000000000000000000007,A00000000000000000000008,); path = GeminiGlass; sourceTree = "<group>";};
+  A00000000000000000000004 = {isa = PBXGroup; children = (A00000000000000000000009,); name = Products; sourceTree = "<group>";};
+  A00000000000000000000005 = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>";};
+  A00000000000000000000006 = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AppDelegate.m; sourceTree = "<group>";};
+  A00000000000000000000007 = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ViewController.h; sourceTree = "<group>";};
+  A00000000000000000000008 = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ViewController.m; sourceTree = "<group>";};
+  A00000000000000000000009 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GeminiGlass.app; sourceTree = BUILT_PRODUCTS_DIR;};
+  A00000000000000000000011 = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>";};
+  A00000000000000000000012 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>";};
+  A00000000000000000000013 = {isa = PBXBuildFile; fileRef = A00000000000000000000006;};
+  A00000000000000000000014 = {isa = PBXBuildFile; fileRef = A00000000000000000000008;};
+  A00000000000000000000015 = {isa = PBXBuildFile; fileRef = A00000000000000000000011;};
+  A00000000000000000000016 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A00000000000000000000013,A00000000000000000000014,A00000000000000000000015,); runOnlyForDeploymentPostprocessing = 0;};
+  A00000000000000000000017 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+  A00000000000000000000018 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+  A00000000000000000000003 = {isa = PBXNativeTarget; buildConfigurationList = A00000000000000000000019; buildPhases = (A00000000000000000000016,A00000000000000000000017,A00000000000000000000018,); buildRules = (); dependencies = (); name = GeminiGlass; productName = GeminiGlass; productReference = A00000000000000000000009; productType = "com.apple.product-type.application";};
+  A00000000000000000000010 = {isa = XCConfigurationList; buildConfigurations = (A00000000000000000000020,A00000000000000000000021,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+  A00000000000000000000019 = {isa = XCConfigurationList; buildConfigurations = (A00000000000000000000022,A00000000000000000000023,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+  A00000000000000000000020 = {isa = XCBuildConfiguration; buildSettings = {IPHONEOS_DEPLOYMENT_TARGET = 10.0; SDKROOT = iphoneos; ARCHS = "armv7 armv7s arm64";}; name = Debug;};
+  A00000000000000000000021 = {isa = XCBuildConfiguration; buildSettings = {IPHONEOS_DEPLOYMENT_TARGET = 10.0; SDKROOT = iphoneos; ARCHS = "armv7 armv7s arm64";}; name = Release;};
+  A00000000000000000000022 = {isa = XCBuildConfiguration; buildSettings = {INFOPLIST_FILE = GeminiGlass/Info.plist; PRODUCT_BUNDLE_IDENTIFIER = com.hatrung.GeminiGlass; PRODUCT_NAME = "$(TARGET_NAME)"; TARGETED_DEVICE_FAMILY = "1,2"; IPHONEOS_DEPLOYMENT_TARGET = 10.0; SDKROOT = iphoneos; ARCHS = "armv7 armv7s arm64"; VALID_ARCHS = "armv7 armv7s arm64"; CLANG_ENABLE_OBJC_ARC = YES; CODE_SIGN_STYLE = Automatic;}; name = Debug;};
+  A00000000000000000000023 = {isa = XCBuildConfiguration; buildSettings = {INFOPLIST_FILE = GeminiGlass/Info.plist; PRODUCT_BUNDLE_IDENTIFIER = com.hatrung.GeminiGlass; PRODUCT_NAME = "$(TARGET_NAME)"; TARGETED_DEVICE_FAMILY = "1,2"; IPHONEOS_DEPLOYMENT_TARGET = 10.0; SDKROOT = iphoneos; ARCHS = "armv7 armv7s arm64"; VALID_ARCHS = "armv7 armv7s arm64"; CLANG_ENABLE_OBJC_ARC = YES; CODE_SIGN_STYLE = Automatic;}; name = Release;};
+ };
+ rootObject = A00000000000000000000001;
+}
