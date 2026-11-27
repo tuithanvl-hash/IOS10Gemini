@@ -41,7 +41,6 @@ jobs:
               with urllib.request.urlopen(req, timeout=60) as resp, open(out, "wb") as f:
                   shutil.copyfileobj(resp, f)
 
-          # Thử lấy danh sách asset từ GitHub Releases của các kho iOS SDK phổ biến
           repos = [
               "https://api.github.com/repos/theos/sdks/releases",
               "https://api.github.com/repos/xybp888/iOS-SDKs/releases",
@@ -105,7 +104,18 @@ jobs:
           os.remove(downloaded_file)
           EOF
 
+          # Đưa thư mục .sdk nếu nằm lồng bên trong thư mục con ra thẳng $THEOS/sdks
+          find "$THEOS/sdks" -mindepth 2 -maxdepth 3 -name "*.sdk" -type d -exec mv {} "$THEOS/sdks/" \;
           ls -la "$THEOS/sdks"
+
+          # Nếu thiếu iPhoneOS9.3.sdk mà có SDK khác thì tạo symlink cho khớp tên makefile đang gọi
+          if [ ! -d "$THEOS/sdks/iPhoneOS9.3.sdk" ]; then
+            FIRST_SDK=$(find "$THEOS/sdks" -maxdepth 1 -name "*.sdk" -type d | head -n 1)
+            if [ -n "$FIRST_SDK" ]; then
+              ln -s "$FIRST_SDK" "$THEOS/sdks/iPhoneOS9.3.sdk"
+              echo "Linked $FIRST_SDK -> $THEOS/sdks/iPhoneOS9.3.sdk"
+            fi
+          fi
 
       - name: Build & Package IPA
         run: |
