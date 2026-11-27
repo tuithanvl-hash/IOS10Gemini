@@ -19,7 +19,7 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential fakeroot rsync curl perl zip git libxml2 libtinfo6 p7zip-full
+          sudo apt-get install -y build-essential fakeroot rsync curl perl zip git libxml2 libtinfo6 python3
 
       - name: Install Theos
         run: |
@@ -29,11 +29,82 @@ jobs:
         run: |
           mkdir -p "$THEOS/sdks"
           rm -rf "$THEOS/sdks"/*
-          curl -fSL "https://github.com/xybp888/iOS-SDKs/raw/master/iPhoneOS10.3.sdk.tbz2" -o sdk.tbz2 || \
-          curl -fSL "https://github.com/theos/sdks/releases/download/iPhoneOS10.3/iPhoneOS10.3.sdk.tbz2" -o sdk.tbz2 || \
-          curl -fSL "https://github.com/theos/sdks/releases/download/iPhoneOS11.2/iPhoneOS11.2.sdk.tbz2" -o sdk.tbz2
-          tar -xjf sdk.tbz2 -C "$THEOS/sdks/"
-          rm -f sdk.tbz2
+
+          python3 - <<'EOF'
+          import json, os, shutil, subprocess, urllib.request
+
+          theos_sdks = os.environ["THEOS"] + "/sdks"
+          os.makedirs(theos_sdks, exist_ok=True)
+
+          def download(url, out):
+              req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+              with urllib.request.urlopen(req, timeout=60) as resp, open(out, "wb") as f:
+                  shutil.copyfileobj(resp, f)
+
+          # Thử lấy danh sách asset từ GitHub Releases của các kho iOS SDK phổ biến
+          repos = [
+              "https://api.github.com/repos/theos/sdks/releases",
+              "https://api.github.com/repos/xybp888/iOS-SDKs/releases",
+          ]
+
+          downloaded_file = None
+          preferred = ["iPhoneOS10.3", "iPhoneOS11.2", "iPhoneOS9.3", "iPhoneOS14.5", "iPhoneOS12.4"]
+
+          candidates = []
+          for api_url in repos:
+              try:
+                  req = urllib.request.Request(api_url, headers={"User-Agent": "Mozilla/5.0"})
+                  with urllib.request.urlopen(req, timeout=30) as resp:
+                      releases = json.loads(resp.read().decode("utf-8"))
+                      for rel in releases:
+                          for asset in rel.get("assets", []):
+                              name = asset.get("name", "")
+                              dl = asset.get("browser_download_url", "")
+                              if name.endswith((".tbz2", ".tar.xz", ".tar.gz", ".tgz", ".zip")) and "sdk" in name.lower():
+                                  candidates.append((name, dl))
+              except Exception as e:
+                  print("Skip API:", api_url, e)
+
+          def score(item):
+              name = item[0]
+              for idx, p in enumerate(preferred):
+                  if p.lower() in name.lower():
+                      return idx
+              return len(preferred) + 1
+
+          candidates.sort(key=score)
+
+          for name, url in candidates:
+              out_path = os.path.join(theos_sdks, name)
+              try:
+                  print("Trying:", name, url)
+                  download(url, out_path)
+                  if os.path.getsize(out_path) > 100000:
+                      downloaded_file = out_path
+                      break
+                  else:
+                      os.remove(out_path)
+              except Exception as e:
+                  if os.path.exists(out_path):
+                      os.remove(out_path)
+                  print("Failed:", name, e)
+
+          if not downloaded_file:
+              raise RuntimeError("Không tải được gói SDK nào từ GitHub Releases")
+
+          print("Downloaded:", downloaded_file)
+          if downloaded_file.endswith((".tbz2", ".tar.bz2")):
+              subprocess.check_call(["tar", "-xjf", downloaded_file, "-C", theos_sdks])
+          elif downloaded_file.endswith((".tar.gz", ".tgz")):
+              subprocess.check_call(["tar", "-xzf", downloaded_file, "-C", theos_sdks])
+          elif downloaded_file.endswith(".tar.xz"):
+              subprocess.check_call(["tar", "-xJf", downloaded_file, "-C", theos_sdks])
+          elif downloaded_file.endswith(".zip"):
+              subprocess.check_call(["unzip", "-q", downloaded_file, "-d", theos_sdks])
+
+          os.remove(downloaded_file)
+          EOF
+
           ls -la "$THEOS/sdks"
 
       - name: Build & Package IPA
